@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <title>BancoUH - Iniciar sesión</title>
 
-    <link href="<%= ResolveUrl("~/css/Login.css") %>"
+    <link href="../css/login.css"
       rel="stylesheet"
       type="text/css" />
 </head>

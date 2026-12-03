@@ -484,3 +484,6 @@ EXEC dbo.usp_Reparaciones_Consultar;
 EXEC dbo.usp_DetallesReparacion_Consultar;
 EXEC dbo.usp_Asignaciones_Consultar;
 GO
+INSERT INTO dbo.Usuarios (Nombre, CorreoElectronico, Clave)
+VALUES ('Admin', 'admin@prueba.com', 'Prueba123');
+GO  
