@@ -1,0 +1,486 @@
+﻿
+
+IF DB_ID('BancoUH') IS NULL
+    CREATE DATABASE BancoUH;
+GO
+
+USE BancoUH;
+GO
+
+/* Elimina  tablas dependientes para evitar errores  */
+DROP TABLE IF EXISTS dbo.Asignaciones;
+DROP TABLE IF EXISTS dbo.DetallesReparacion;
+DROP TABLE IF EXISTS dbo.Reparaciones;
+DROP TABLE IF EXISTS dbo.Equipos;
+DROP TABLE IF EXISTS dbo.Tecnicos;
+DROP TABLE IF EXISTS dbo.Usuarios;
+GO
+
+/*
+ CREACIÓN DE LAS TABLAS
+   */
+
+CREATE TABLE dbo.Usuarios
+(
+    UsuarioID INT IDENTITY(1,1) NOT NULL,
+    Nombre VARCHAR(100) NOT NULL,
+    CorreoElectronico VARCHAR(100) NOT NULL,
+    Telefono VARCHAR(20) NULL,
+    CONSTRAINT PK_Usuarios PRIMARY KEY (UsuarioID),
+    CONSTRAINT UQ_Usuarios_Correo UNIQUE (CorreoElectronico)
+);
+GO
+
+CREATE TABLE dbo.Tecnicos
+(
+    TecnicoID INT IDENTITY(1,1) NOT NULL,
+    Nombre VARCHAR(100) NOT NULL,
+    Especialidad VARCHAR(100) NOT NULL,
+    CONSTRAINT PK_Tecnicos PRIMARY KEY (TecnicoID)
+);
+GO
+
+CREATE TABLE dbo.Equipos
+(
+    EquipoID INT IDENTITY(1,1) NOT NULL,
+    TipoEquipo VARCHAR(50) NOT NULL,
+    Modelo VARCHAR(100) NOT NULL,
+    UsuarioID INT NOT NULL,
+    CONSTRAINT PK_Equipos PRIMARY KEY (EquipoID),
+    CONSTRAINT FK_Equipos_Usuarios FOREIGN KEY (UsuarioID)
+        REFERENCES dbo.Usuarios(UsuarioID)
+);
+GO
+
+CREATE TABLE dbo.Reparaciones
+(
+    ReparacionID INT IDENTITY(1,1) NOT NULL,
+    EquipoID INT NOT NULL,
+    FechaSolicitud DATETIME NOT NULL DEFAULT GETDATE(),
+    Estado VARCHAR(30) NOT NULL,
+    CONSTRAINT PK_Reparaciones PRIMARY KEY (ReparacionID),
+    CONSTRAINT FK_Reparaciones_Equipos FOREIGN KEY (EquipoID)
+        REFERENCES dbo.Equipos(EquipoID)
+);
+GO
+
+CREATE TABLE dbo.DetallesReparacion
+(
+    DetalleID INT IDENTITY(1,1) NOT NULL,
+    ReparacionID INT NOT NULL,
+    Descripcion VARCHAR(500) NOT NULL,
+    FechaInicio DATETIME NULL,
+    FechaFin DATETIME NULL,
+    CONSTRAINT PK_DetallesReparacion PRIMARY KEY (DetalleID),
+    CONSTRAINT FK_DetallesReparacion_Reparaciones FOREIGN KEY (ReparacionID)
+        REFERENCES dbo.Reparaciones(ReparacionID)
+);
+GO
+
+CREATE TABLE dbo.Asignaciones
+(
+    AsignacionID INT IDENTITY(1,1) NOT NULL,
+    ReparacionID INT NOT NULL,
+    TecnicoID INT NOT NULL,
+    FechaAsignacion DATETIME NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT PK_Asignaciones PRIMARY KEY (AsignacionID),
+    CONSTRAINT FK_Asignaciones_Reparaciones FOREIGN KEY (ReparacionID)
+        REFERENCES dbo.Reparaciones(ReparacionID),
+    CONSTRAINT FK_Asignaciones_Tecnicos FOREIGN KEY (TecnicoID)
+        REFERENCES dbo.Tecnicos(TecnicoID)
+);
+GO
+
+/* =========================
+   procedimiento almacenado usuarios
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_Usuarios_Crear
+    @Nombre VARCHAR(100),
+    @CorreoElectronico VARCHAR(100),
+    @Telefono VARCHAR(20) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Usuarios (Nombre, CorreoElectronico, Telefono)
+    VALUES (@Nombre, @CorreoElectronico, @Telefono);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS UsuarioID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Usuarios_Consultar
+    @UsuarioID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT UsuarioID, Nombre, CorreoElectronico, Telefono
+    FROM dbo.Usuarios
+    WHERE @UsuarioID IS NULL OR UsuarioID = @UsuarioID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Usuarios_Modificar
+    @UsuarioID INT,
+    @Nombre VARCHAR(100),
+    @CorreoElectronico VARCHAR(100),
+    @Telefono VARCHAR(20) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Usuarios
+    SET Nombre = @Nombre,
+        CorreoElectronico = @CorreoElectronico,
+        Telefono = @Telefono
+    WHERE UsuarioID = @UsuarioID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Usuarios_Borrar
+    @UsuarioID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Usuarios WHERE UsuarioID = @UsuarioID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+/* =========================
+  procedimiento almacenado tecnicos
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_Tecnicos_Crear
+    @Nombre VARCHAR(100),
+    @Especialidad VARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Tecnicos (Nombre, Especialidad)
+    VALUES (@Nombre, @Especialidad);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS TecnicoID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Tecnicos_Consultar
+    @TecnicoID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT TecnicoID, Nombre, Especialidad
+    FROM dbo.Tecnicos
+    WHERE @TecnicoID IS NULL OR TecnicoID = @TecnicoID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Tecnicos_Modificar
+    @TecnicoID INT,
+    @Nombre VARCHAR(100),
+    @Especialidad VARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Tecnicos
+    SET Nombre = @Nombre,
+        Especialidad = @Especialidad
+    WHERE TecnicoID = @TecnicoID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Tecnicos_Borrar
+    @TecnicoID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Tecnicos WHERE TecnicoID = @TecnicoID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+/* =========================
+   4. procedimiento almacenado equipos
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_Equipos_Crear
+    @TipoEquipo VARCHAR(50),
+    @Modelo VARCHAR(100),
+    @UsuarioID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Equipos (TipoEquipo, Modelo, UsuarioID)
+    VALUES (@TipoEquipo, @Modelo, @UsuarioID);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS EquipoID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Equipos_Consultar
+    @EquipoID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT E.EquipoID, E.TipoEquipo, E.Modelo, E.UsuarioID,
+           U.Nombre AS NombreUsuario, U.CorreoElectronico
+    FROM dbo.Equipos E
+    INNER JOIN dbo.Usuarios U ON E.UsuarioID = U.UsuarioID
+    WHERE @EquipoID IS NULL OR E.EquipoID = @EquipoID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Equipos_Modificar
+    @EquipoID INT,
+    @TipoEquipo VARCHAR(50),
+    @Modelo VARCHAR(100),
+    @UsuarioID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Equipos
+    SET TipoEquipo = @TipoEquipo,
+        Modelo = @Modelo,
+        UsuarioID = @UsuarioID
+    WHERE EquipoID = @EquipoID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Equipos_Borrar
+    @EquipoID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Equipos WHERE EquipoID = @EquipoID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+/* =========================
+   5. procedimiento almacenado reparaciones
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_Reparaciones_Crear
+    @EquipoID INT,
+    @FechaSolicitud DATETIME = NULL,
+    @Estado VARCHAR(30)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Reparaciones (EquipoID, FechaSolicitud, Estado)
+    VALUES (@EquipoID, ISNULL(@FechaSolicitud, GETDATE()), @Estado);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS ReparacionID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Reparaciones_Consultar
+    @ReparacionID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT R.ReparacionID, R.EquipoID, E.TipoEquipo, E.Modelo,
+           R.FechaSolicitud, R.Estado
+    FROM dbo.Reparaciones R
+    INNER JOIN dbo.Equipos E ON R.EquipoID = E.EquipoID
+    WHERE @ReparacionID IS NULL OR R.ReparacionID = @ReparacionID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Reparaciones_Modificar
+    @ReparacionID INT,
+    @EquipoID INT,
+    @FechaSolicitud DATETIME,
+    @Estado VARCHAR(30)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Reparaciones
+    SET EquipoID = @EquipoID,
+        FechaSolicitud = @FechaSolicitud,
+        Estado = @Estado
+    WHERE ReparacionID = @ReparacionID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Reparaciones_Borrar
+    @ReparacionID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Reparaciones WHERE ReparacionID = @ReparacionID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+/* =========================
+   6.procedimiento almacenado detalles reparacion
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_DetallesReparacion_Crear
+    @ReparacionID INT,
+    @Descripcion VARCHAR(500),
+    @FechaInicio DATETIME = NULL,
+    @FechaFin DATETIME = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.DetallesReparacion
+        (ReparacionID, Descripcion, FechaInicio, FechaFin)
+    VALUES
+        (@ReparacionID, @Descripcion, @FechaInicio, @FechaFin);
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS DetalleID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_DetallesReparacion_Consultar
+    @DetalleID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT D.DetalleID, D.ReparacionID, D.Descripcion,
+           D.FechaInicio, D.FechaFin
+    FROM dbo.DetallesReparacion D
+    WHERE @DetalleID IS NULL OR D.DetalleID = @DetalleID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_DetallesReparacion_Modificar
+    @DetalleID INT,
+    @ReparacionID INT,
+    @Descripcion VARCHAR(500),
+    @FechaInicio DATETIME = NULL,
+    @FechaFin DATETIME = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.DetallesReparacion
+    SET ReparacionID = @ReparacionID,
+        Descripcion = @Descripcion,
+        FechaInicio = @FechaInicio,
+        FechaFin = @FechaFin
+    WHERE DetalleID = @DetalleID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_DetallesReparacion_Borrar
+    @DetalleID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.DetallesReparacion WHERE DetalleID = @DetalleID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+/* =========================
+   7. Procedimiento asignaciones
+   ========================= */
+
+CREATE PROCEDURE dbo.usp_Asignaciones_Crear
+    @ReparacionID INT,
+    @TecnicoID INT,
+    @FechaAsignacion DATETIME = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    INSERT INTO dbo.Asignaciones (ReparacionID, TecnicoID, FechaAsignacion)
+    VALUES (@ReparacionID, @TecnicoID, ISNULL(@FechaAsignacion, GETDATE()));
+    SELECT CAST(SCOPE_IDENTITY() AS INT) AS AsignacionID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Asignaciones_Consultar
+    @AsignacionID INT = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT A.AsignacionID, A.ReparacionID, A.TecnicoID,
+           A.FechaAsignacion, T.Nombre AS NombreTecnico,
+           T.Especialidad
+    FROM dbo.Asignaciones A
+    INNER JOIN dbo.Tecnicos T ON A.TecnicoID = T.TecnicoID
+    WHERE @AsignacionID IS NULL OR A.AsignacionID = @AsignacionID;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Asignaciones_Modificar
+    @AsignacionID INT,
+    @ReparacionID INT,
+    @TecnicoID INT,
+    @FechaAsignacion DATETIME
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.Asignaciones
+    SET ReparacionID = @ReparacionID,
+        TecnicoID = @TecnicoID,
+        FechaAsignacion = @FechaAsignacion
+    WHERE AsignacionID = @AsignacionID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+CREATE PROCEDURE dbo.usp_Asignaciones_Borrar
+    @AsignacionID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.Asignaciones WHERE AsignacionID = @AsignacionID;
+    SELECT @@ROWCOUNT AS FilasAfectadas;
+END;
+GO
+
+
+
+--CREACION DE CONTRASEÑAS PARA EL LOGIN
+
+USE BancoUH;
+GO
+
+-- Agrega la columna para la contraseña de acceso si todavía no existe.
+IF COL_LENGTH('dbo.Usuarios', 'Clave') IS NULL
+BEGIN
+    ALTER TABLE dbo.Usuarios ADD Clave VARCHAR(255) NULL;
+END;
+GO
+
+ SELECT UsuarioID, Nombre, CorreoElectronico
+FROM dbo.Usuarios
+WHERE Clave IS NULL;
+GO
+
+uPDATE DBO.USUARIOS
+SET CLAVE=123 
+WHERE CorreoElectronico='juan12@gmail.com'
+/* =========================
+   8. PROCEDIIENTO CONSULTAS PARA VERIFICAR
+   ========================= */
+
+SELECT TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_NAME;
+GO
+
+/* Ver relaciones (llaves foráneas) */
+SELECT
+    fk.name AS LlaveForanea,
+    OBJECT_NAME(fk.parent_object_id) AS TablaOrigen,
+    COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS ColumnaOrigen,
+    OBJECT_NAME(fk.referenced_object_id) AS TablaRelacionada,
+    COL_NAME(fkc.referenced_object_id, fkc.referenced_column_id) AS ColumnaRelacionada
+FROM sys.foreign_keys fk
+INNER JOIN sys.foreign_key_columns fkc
+    ON fk.object_id = fkc.constraint_object_id
+ORDER BY TablaOrigen;
+GO
+
+/* Prueba: consultar todos los registros de cada tabla */
+EXEC dbo.usp_Usuarios_Consultar;
+EXEC dbo.usp_Tecnicos_Consultar;
+EXEC dbo.usp_Equipos_Consultar;
+EXEC dbo.usp_Reparaciones_Consultar;
+EXEC dbo.usp_DetallesReparacion_Consultar;
+EXEC dbo.usp_Asignaciones_Consultar;
+GO

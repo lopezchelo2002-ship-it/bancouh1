@@ -1,0 +1,17 @@
+INTEGRACION DEL LOGIN EN BANCOUH
+
+1. Abra el proyecto bancouh1.sln en Visual Studio.
+2. En SQL Server Management Studio, seleccione la base BancoUH y ejecute BD/AgregarLogin.sql.
+3. El script agrega dbo.Usuarios.Clave si no existe y muestra los usuarios que aún no tienen contraseña.
+4. Asigne una contraseña a cada usuario que deba poder ingresar. Ejemplo:
+   UPDATE dbo.Usuarios SET Clave='MiClave123' WHERE CorreoElectronico='correo@dominio.com';
+   Use el correo que realmente aparece en dbo.Usuarios.
+5. Ejecute el proyecto. La página inicial redirige a Presentacion/Login.aspx.
+6. Solo una autenticación válida crea la sesión. Menu y todos los catálogos comprueban esa sesión.
+7. Use "Cerrar sesión" para salir. Si intenta abrir directamente un catálogo sin sesión, volverá al login.
+
+NOTAS:
+- El login valida contra la misma tabla dbo.Usuarios que administra el catálogo de usuarios.
+- Los usuarios ya existentes necesitan que se les asigne una Clave.
+- Las contraseñas se comparan directamente para mantener compatibilidad sencilla con el proyecto de ejemplo. Para producción, deben almacenarse con hash seguro (PBKDF2/BCrypt/Argon2), nunca en texto plano.
+- Verifique que Web.config apunte a su instancia correcta de SQL Server.

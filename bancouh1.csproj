@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B205753E-0BD4-4EF5-A529-D16D4B1E0E20}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>bancouh1</RootNamespace>
+    <AssemblyName>bancouh1</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BD\bd.txt" />
+    <Content Include="BD\CrearTablaTecnicos.sql" />
+    <Content Include="css\Estilo.css" />
+    <Content Include="css\login.css" />
+    <Content Include="Presentacion\CatalogoAsignaciones.aspx" />
+    <Content Include="Presentacion\CatalogoDetallesReparacion.aspx" />
+    <Content Include="Presentacion\CatalogoEquipos.aspx" />
+    <Content Include="Presentacion\CatalogoReparaciones.aspx" />
+    <Content Include="Presentacion\CatalogoTecnicos.aspx" />
+    <Content Include="Presentacion\CatalogoUsuarios.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="BD\AgregarLogin.sql" />
+    <Content Include="Presentacion\Login.aspx" />
+    <Content Include="Presentacion\Acceso.aspx" />
+    <Content Include="Presentacion\Salir.aspx" />
+    <Content Include="Presentacion\Menu.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Capa Logica\Login_CL.cs" />
+    <Compile Include="Presentacion\Acceso.aspx.cs" />
+    <Compile Include="Presentacion\Salir.aspx.cs">
+      <DependentUpon>Salir.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\Salir.aspx.designer.cs">
+      <DependentUpon>Salir.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Capa Logica\Asignaciones_CL.cs" />
+    <Compile Include="Capa Logica\DBconn.cs" />
+    <Compile Include="Capa Logica\DetallesReparacion_CL.cs" />
+    <Compile Include="Capa Logica\Equipos_CL.cs" />
+    <Compile Include="Capa Logica\Reparaciones_CL.cs" />
+    <Compile Include="Capa Logica\Tecnicos_CL.cs" />
+    <Compile Include="Capa Logica\Usuarios_CL.cs" />
+    <Compile Include="CapaDatos\Cls_Asignaciones.cs" />
+    <Compile Include="CapaDatos\Cls_DetallesReparacion.cs" />
+    <Compile Include="CapaDatos\Cls_Equipos.cs" />
+    <Compile Include="CapaDatos\Cls_Reparaciones.cs" />
+    <Compile Include="CapaDatos\Cls_Tecnicos.cs" />
+    <Compile Include="CapaDatos\Cls_Usuarios.cs" />
+    <Compile Include="Presentacion\CatalogoAsignaciones.aspx.cs">
+      <DependentUpon>CatalogoAsignaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoAsignaciones.aspx.designer.cs">
+      <DependentUpon>CatalogoAsignaciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoDetallesReparacion.aspx.cs">
+      <DependentUpon>CatalogoDetallesReparacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoDetallesReparacion.aspx.designer.cs">
+      <DependentUpon>CatalogoDetallesReparacion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoEquipos.aspx.cs">
+      <DependentUpon>CatalogoEquipos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoEquipos.aspx.designer.cs">
+      <DependentUpon>CatalogoEquipos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoReparaciones.aspx.cs">
+      <DependentUpon>CatalogoReparaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoReparaciones.aspx.designer.cs">
+      <DependentUpon>CatalogoReparaciones.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoTecnicos.aspx.cs">
+      <DependentUpon>CatalogoTecnicos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoTecnicos.aspx.designer.cs">
+      <DependentUpon>CatalogoTecnicos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoUsuarios.aspx.cs">
+      <DependentUpon>CatalogoUsuarios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\CatalogoUsuarios.aspx.designer.cs">
+      <DependentUpon>CatalogoUsuarios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Presentacion\Menu.aspx.cs">
+      <DependentUpon>Menu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Presentacion\Menu.aspx.designer.cs">
+      <DependentUpon>Menu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>46335</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:46335/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

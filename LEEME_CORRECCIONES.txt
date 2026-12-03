@@ -1,0 +1,22 @@
+CORRECCIONES REALIZADAS - BANCOUH / TECNICOS
+
+1. Se elimino la importacion obligatoria de Microsoft.CodeDom.Providers.DotNetCompilerPlatform 2.0.1
+   del archivo bancouh1.csproj.
+2. Se elimino la comprobacion EnsureNuGetPackageBuildImports que provocaba el error de paquete faltante.
+3. Se elimino la configuracion system.codedom de Web.config, porque dependia de ese paquete.
+   ASP.NET puede utilizar el compilador predeterminado de .NET Framework.
+4. Se elimino packages.config porque ya no se necesita ese paquete.
+5. Se conservaron las capas y las operaciones de Tecnicos.
+
+IMPORTANTE PARA COMPILAR:
+- El proyecto es ASP.NET Web Forms sobre .NET Framework 4.7.2.
+- En Visual Studio Installer debe estar instalado:
+  * Desarrollo de ASP.NET y web
+  * .NET Framework 4.7.2 Targeting Pack
+  * .NET Framework 4.7.2 SDK
+- Si Visual Studio sigue mostrando advertencias sobre System.Web, System.Xml o Microsoft.CSharp,
+  normalmente falta el Targeting Pack 4.7.2. No son errores del codigo de Tecnicos.
+- Despues de instalarlo: abrir la solucion, Compilar > Limpiar solucion y Compilar > Recompilar solucion.
+- La cadena de conexion de Web.config sigue apuntando a CURLING\SQLEXPRESS y a BANCOUH.
+  Ajustarla si el SQL Server local usa otro nombre.
+- Ejecutar BD/CrearTablaTecnicos.sql en SQL Server antes de probar el catalogo.
