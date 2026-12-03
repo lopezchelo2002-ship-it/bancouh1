@@ -10,7 +10,7 @@
 <body>
     <form id="form1" runat="server">
         <div class="login-container">
-            <h2>Bienvenido</h2>
+            <h2>Bienvenido al Banco UH</h2>
             <p class="descripcion">Ingresa tus credenciales para continuar</p>
 
             <label for="txtCorreo">Correo electrónico</label>
