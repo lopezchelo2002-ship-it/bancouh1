@@ -1,5 +1,3 @@
-
-
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="bancouh1.Presentacion.Login" %>
 
 <!DOCTYPE html>
@@ -7,61 +5,27 @@
 <head runat="server">
     <meta charset="utf-8" />
     <title>BancoUH - Iniciar sesión</title>
-
-    <link href="../css/login.css"
-      rel="stylesheet"
-      type="text/css" />
+    <link href="../css/login.css" rel="stylesheet" type="text/css" />
 </head>
-
 <body>
-
     <form id="form1" runat="server">
-
         <div class="login-container">
-
-            <h2>BancoUH</h2>
-
-            <p class="descripcion">
-                Sistema de administración
-                <br />
-                Ingrese sus credenciales para continuar
-            </p>
+            <h2>Bienvenido</h2>
+            <p class="descripcion">Ingresa tus credenciales para continuar</p>
 
             <label for="txtCorreo">Correo electrónico</label>
-
-            <asp:TextBox
-                ID="txtCorreo"
-                runat="server"
-                TextMode="Email">
-            </asp:TextBox>
-
-            <br /><br />
+            <asp:TextBox ID="txtCorreo" runat="server" TextMode="Email"
+                CssClass="campo" placeholder="ejemplo@correo.com"></asp:TextBox>
 
             <label for="txtClave">Contraseña</label>
+            <asp:TextBox ID="txtClave" runat="server" TextMode="Password"
+                CssClass="campo" placeholder="••••••••"></asp:TextBox>
 
-            <asp:TextBox
-                ID="txtClave"
-                runat="server"
-                TextMode="Password">
-            </asp:TextBox>
+            <asp:Button ID="btnLogin" runat="server" Text="Iniciar Sesión"
+                CssClass="boton" OnClick="btnLogin_Click" />
 
-            <asp:Button
-                ID="btnLogin"
-                runat="server"
-                Text="Iniciar sesión"
-                OnClick="btnLogin_Click" />
-
-            <asp:Label
-                ID="lblMensaje"
-                runat="server"
-                CssClass="mensaje"
-                ForeColor="Red">
-            </asp:Label>
-
+            <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" ForeColor="Red"></asp:Label>
         </div>
-
     </form>
-
 </body>
 </html>
-
