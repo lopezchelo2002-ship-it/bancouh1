@@ -62,6 +62,7 @@
   <ItemGroup>
     <Content Include="BD\bd.txt" />
     <Content Include="BD\CrearTablaTecnicos.sql" />
+    <Content Include="BD\ExamenDB.sql" />
     <Content Include="css\Estilo.css" />
     <Content Include="css\login.css" />
     <Content Include="Presentacion\CatalogoAsignaciones.aspx" />
