@@ -1,31 +1,307 @@
-﻿body {
+﻿/* ============================================================
+   Estilo del sistema BancoUH  (version 2: mas limpia y moderna)
+   Solo CSS: no hay que tocar ninguna pagina .aspx
+   ============================================================ */
+:root {
+    --azul: #0a4fc4;
+    --azul-oscuro: #0b2f7a;
+    --azul-claro: #e8f0fe;
+    --texto: #1c2733;
+    --gris: #5f6b7a;
+    --borde: #d9e0ea;
+    --margen: max(24px, calc((100% - 1100px) / 2));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
     padding: 0;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    color: var(--texto);
+    background: linear-gradient(180deg, #e9f0fc 0%, #f6f8fc 320px);
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
-h2, p {
-    margin: 10px;
+/* ASP.NET agrega un div con campos ocultos al inicio del formulario: no debe ocupar espacio */
+.aspNetHidden {
+    display: none;
 }
 
+form > div {
+    padding-bottom: 48px;
+}
+
+    /* Todo lo que NO es el menu queda centrado en una columna de 1100px */
+    form > div > *:not(ul) {
+        margin-left: var(--margen);
+        margin-right: var(--margen);
+    }
+
+/* ---------- Titulos ---------- */
+h2 {
+    margin-top: 32px;
+    margin-bottom: 4px;
+    font-size: 30px;
+    color: var(--azul-oscuro);
+}
+
+    h2::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 4px;
+        margin-top: 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--azul), #5b9bff);
+    }
+
+p {
+    margin-top: 10px;
+    margin-bottom: 22px;
+    color: var(--gris);
+    font-size: 16px;
+}
+
+/* ---------- Menu superior ---------- */
 ul {
     list-style-type: none;
     margin: 0;
-    padding: 0;
-    background-color: #333333;
+    padding: 10px 24px;
+    background: linear-gradient(90deg, var(--azul-oscuro), var(--azul));
+    box-shadow: 0 4px 14px rgba(11, 47, 122, 0.30);
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
+
+    /* Marca a la izquierda */
+    ul::before {
+        content: "Banco UH";
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: 0.3px;
+        margin-right: 18px;
+        padding: 4px 12px 4px 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.35);
+    }
 
     ul li a {
         display: block;
-        color: white;
-        padding: 14px 16px;
+        color: #dbe6ff;
+        padding: 9px 16px;
+        border-radius: 999px;
         text-decoration: none;
+        font-size: 15px;
+        transition: background-color 0.15s, color 0.15s;
     }
 
         ul li a:hover:not(.active) {
-            background-color: #111111;
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
         }
 
         ul li a.active {
-            background-color: #04AA6D;
+            background-color: #ffffff;
+            color: var(--azul-oscuro);
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
         }
+
+    /* "Cerrar sesion" a la derecha */
+    ul li:has(> a[href="Salir.aspx"]) {
+        margin-left: auto;
+    }
+
+    ul li a[href="Salir.aspx"] {
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        color: #ffffff;
+    }
+
+        ul li a[href="Salir.aspx"]:hover {
+            background-color: #ffffff;
+            color: var(--azul-oscuro);
+        }
+
+/* ---------- Tabla de datos (GridView) ---------- */
+table {
+    border-collapse: collapse !important;
+    background-color: #ffffff;
+    box-shadow: 0 4px 18px rgba(11, 47, 122, 0.10);
+    min-width: 320px;
+    max-width: calc(100% - 2 * var(--margen));
+    font-size: 15px;
+    border: 0;
+}
+
+    table th {
+        background-color: var(--azul-oscuro);
+        color: #ffffff;
+        text-align: left;
+        font-weight: 600;
+        padding: 12px 18px;
+        border: 0;
+    }
+
+    table td {
+        padding: 11px 18px;
+        border: 0;
+        border-top: 1px solid var(--borde);
+    }
+
+    table tr:nth-child(even) td {
+        background-color: #f6f9ff;
+    }
+
+    table tr:hover td {
+        background-color: var(--azul-claro);
+    }
+
+/* ---------- Tarjeta del formulario ---------- */
+form > div > div {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(11, 47, 122, 0.08);
+    padding: 22px 26px;
+    margin-top: 24px;
+    max-width: 640px;
+    margin-right: auto;
+}
+
+    form > div > div br {
+        display: none;
+    }
+
+    form > div > div label {
+        display: block;
+        margin: 14px 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gris);
+    }
+
+        form > div > div label:first-child {
+            margin-top: 0;
+        }
+
+input[type=text], input[type=password], input[type=email], input[type=number], select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--texto);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+    input[type=text]:focus, input[type=password]:focus, input[type=email]:focus,
+    input[type=number]:focus, select:focus {
+        outline: none;
+        border-color: var(--azul);
+        box-shadow: 0 0 0 3px rgba(10, 79, 196, 0.18);
+    }
+
+/* ---------- Botones ---------- */
+input[type=submit] {
+    margin: 22px 10px 0 0;
+    padding: 11px 26px;
+    border: 2px solid var(--azul);
+    border-radius: 999px;
+    background-color: var(--azul);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s, color 0.15s;
+}
+
+/* El primer boton se alinea con la columna; los demas siguen a su lado */
+form > div > input[type=submit]:first-of-type {
+    margin-left: var(--margen);
+}
+
+input[type=submit]:hover {
+    background-color: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+    transform: translateY(-1px);
+}
+
+input[type=submit][id$="btnModificar"] {
+    background-color: #ffffff;
+    color: var(--azul);
+}
+
+    input[type=submit][id$="btnModificar"]:hover {
+        background-color: var(--azul-claro);
+        color: var(--azul-oscuro);
+    }
+
+input[type=submit][id$="btnBorrar"] {
+    background-color: #ffffff;
+    border-color: #c62828;
+    color: #c62828;
+}
+
+    input[type=submit][id$="btnBorrar"]:hover {
+        background-color: #c62828;
+        color: #ffffff;
+    }
+
+/* ---------- Mensaje de resultado ---------- */
+span[id$="lblMensaje"]:not(:empty) {
+    display: block;
+    max-width: 640px;
+    margin-top: 18px;
+    margin-left: var(--margen);
+    margin-right: auto;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 5px solid var(--azul);
+    background-color: var(--azul-claro);
+    color: var(--azul-oscuro);
+    font-weight: 500;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+    ul::before {
+        border-right: 0;
+        flex-basis: 100%;
+        margin-bottom: 4px;
+    }
+
+    ul li:has(> a[href="Salir.aspx"]) {
+        margin-left: 0;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    input[type=submit] {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    form > div > input[type=submit]:first-of-type {
+        margin-left: 24px;
+        width: calc(100% - 48px);
+    }
+}
