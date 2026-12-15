@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>ExamenUH.Logica</RootNamespace>
+    <AssemblyName>ExamenUH.Logica</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExamenUH.Entidades\ExamenUH.Entidades.csproj" />
+    <ProjectReference Include="..\ExamenUH.Datos\ExamenUH.Datos.csproj" />
+  </ItemGroup>
+</Project>

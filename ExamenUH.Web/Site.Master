@@ -1,0 +1,50 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ExamenUH.Web.Site" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Banco UH</title>
+    <link href="~/css/site.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="cphHead" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="barra">
+            <div class="barra-interna">
+                <a class="marca" href="Inicio.aspx" runat="server" id="lnkMarca"><span class="marca-logo">UH</span> Banco UH</a>
+
+                <input type="checkbox" id="chkMenu" class="menu-check" />
+                <label for="chkMenu" class="menu-boton" aria-label="Abrir menu">&#9776;</label>
+
+                <nav class="menu">
+                    <a runat="server" id="mnuInicio" href="~/Inicio.aspx">Inicio</a>
+                    <a runat="server" id="mnuExamen" href="~/Examen.aspx">Presentar examen</a>
+                    <a runat="server" id="mnuHistorial" href="~/Historial.aspx">Historial</a>
+                    <asp:PlaceHolder ID="phAdmin" runat="server">
+                        <span class="menu-sep"></span>
+                        <a runat="server" id="mnuPreguntas" href="~/Admin/Preguntas.aspx">Preguntas</a>
+                        <a runat="server" id="mnuUsuarios" href="~/Admin/Usuarios.aspx">Usuarios</a>
+                        <a runat="server" id="mnuPersonas" href="~/Admin/Personas.aspx">Personas</a>
+                        <a runat="server" id="mnuTipos" href="~/Admin/Tipos.aspx">Tipos</a>
+                        <a runat="server" id="mnuRoles" href="~/Admin/Roles.aspx">Roles</a>
+                    </asp:PlaceHolder>
+                </nav>
+
+                <div class="usuario">
+                    <span class="usuario-nombre"><asp:Label ID="lblUsuario" runat="server"></asp:Label></span>
+                    <span class="usuario-rol"><asp:Label ID="lblRol" runat="server"></asp:Label></span>
+                    <a class="boton-salir" href="~/Salir.aspx" runat="server" id="lnkSalir">Cerrar sesi&oacute;n</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="contenido">
+            <asp:ContentPlaceHolder ID="cphContenido" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="pie">Banco UH &middot; Plataforma de ex&aacute;menes</footer>
+    </form>
+</body>
+</html>
